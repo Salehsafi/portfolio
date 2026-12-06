@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Space Grotes
 html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
 html[lang=en] .ar,html[lang=ar] .en{display:none!important}
 a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
 .band{padding-block:clamp(64px,9vw,112px);position:relative}
 .kick{color:var(--g);font-weight:600;font-size:16px;margin:0 0 8px}
 h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 14px;font-weight:500;text-wrap:balance}
@@ -56,7 +56,7 @@ h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 14px;font-weight:
 .burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid #ffffff30;background:transparent;color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:860px){
  .burger{display:grid;place-items:center}.links{margin:0}
- .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:#0f0e10f7;padding:12px max(5vw,18px) 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
+ .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:#0f0e10f7;padding:12px clamp(16px,3vw,40px) 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
  .links.open{transform:none}.links a{padding:14px 8px;font-size:18px;border-bottom:1px solid var(--line)}
  .lang{margin-inline-start:auto}}
 </style>
@@ -118,7 +118,6 @@ h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 14px;font-weight:
       <div class="facts">
         <div><b data-n="7">0</b><span class="en">roles &amp; positions</span><span class="ar">وظائف ومناصب</span></div>
         <div><b data-n="13">0</b><span class="en">projects shipped</span><span class="ar">مشروعاً منجزاً</span></div>
-        <div><b data-n="6" data-s="+">0</b><span class="en">years building</span><span class="ar">سنوات من العمل</span></div>
       </div>
     </div>
     <div class="por rv" id="por" aria-hidden="true">
