@@ -1,271 +1,485 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saleh Safi</title>
-
-    <!-- Link Swiper's CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-
-    <!--Bootstrap ================================================== -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
-
-    <!--vendor css ================================================== -->
-    <link rel="stylesheet" type="text/css" href="css/vendor.css">
-
-
-    <!-- Google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="styles.css">
-    <!-- Favicon ================================================== -->
-    <link rel="icon" type="image/png" href="img/android-chrome-512x512.png">
-
-    <!-- For higher resolution (recommended for modern browsers) -->
-    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
-
-    <!-- For Apple devices -->
-    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-
-    <!-- For older browsers -->
-    <link class="border-radius-2" rel="shortcut icon" href="img/favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saleh Safi — Portfolio</title>
+<meta name="description" content="Saleh Safi — Data Science graduate student, Graduate Teaching Assistant and full-stack developer. صالح صافي — مطوّر ويب وطالب ماجستير في علم البيانات.">
+<link rel="icon" href="img/favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:title" content="Saleh Safi — Portfolio">
+<meta property="og:image" content="img/Saleh.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the same night-mode, neon-green personality as salehsafi.netlify.app, but tidier and alive.
+   IDEA: a developer's "creative space" — a dark studio lit by green and violet glows.
+   PICTURE: round portrait inside the spinning dashed green ring from the original site, tilting toward the cursor.
+   COLOUR and TYPE: #0f0e10 ground, white text, neon green #66fd0f, violet glow; Space Grotesk + IBM Plex Sans Arabic.
+   LAYOUT: sticky nav + AR/EN switch, hero, about, interactive experience tabs, skills, filterable work with detail modal, contact. */
+:root{--bg:#0f0e10;--bg2:#16141a;--card:#1a181e;--line:#2a2730;--ink:#fff;--soft:#b3aebb;--g:#66fd0f;--v:#7b3fe4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
+html[lang=en] .ar,html[lang=ar] .en{display:none!important}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
+.band{padding-block:clamp(64px,9vw,112px);position:relative}
+.kick{color:var(--g);font-weight:600;font-size:16px;margin:0 0 8px}
+h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 14px;font-weight:500;text-wrap:balance}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0 0 44px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:60px;border:1px solid var(--g);font-weight:500;text-decoration:none;font-size:16px;background:transparent;color:#fff;cursor:pointer;font-family:inherit;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--g);color:#0f0e10;transform:translateY(-2px)}
+.btn.fill{background:var(--g);color:#0f0e10}.btn.fill:hover{background:#fff;border-color:#fff}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:8px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-        <symbol id="quote-left" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M3.691 6.292C5.094 4.771 7.217 4 10 4h1v2.819l-.804.161c-1.37.274-2.323.813-2.833 1.604A2.9 2.9 0 0 0 6.925 10H10a1 1 0 0 1 1 1v7c0 1.103-.897 2-2 2H3a1 1 0 0 1-1-1v-5l.003-2.919c-.009-.111-.199-2.741 1.688-4.789M20 20h-6a1 1 0 0 1-1-1v-5l.003-2.919c-.009-.111-.199-2.741 1.688-4.789C16.094 4.771 18.217 4 21 4h1v2.819l-.804.161c-1.37.274-2.323.813-2.833 1.604A2.9 2.9 0 0 0 17.925 10H21a1 1 0 0 1 1 1v7c0 1.103-.897 2-2 2" />
-        </symbol>
-        <symbol id="arrow-right" viewBox="0 0 24 24">
-            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-        </symbol>
-        <symbol id="arrow-left" viewBox="0 0 24 24">
-            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
-                d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-        </symbol>
-        <symbol id="facebook" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M15.12 5.32H17V2.14A26 26 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.28-1.73 1.76-1.73" />
-        </symbol>
-        <symbol id="instagram" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M17.34 5.46a1.2 1.2 0 1 0 1.2 1.2a1.2 1.2 0 0 0-1.2-1.2m4.6 2.42a7.6 7.6 0 0 0-.46-2.43a4.9 4.9 0 0 0-1.16-1.77a4.7 4.7 0 0 0-1.77-1.15a7.3 7.3 0 0 0-2.43-.47C15.06 2 14.72 2 12 2s-3.06 0-4.12.06a7.3 7.3 0 0 0-2.43.47a4.8 4.8 0 0 0-1.77 1.15a4.7 4.7 0 0 0-1.15 1.77a7.3 7.3 0 0 0-.47 2.43C2 8.94 2 9.28 2 12s0 3.06.06 4.12a7.3 7.3 0 0 0 .47 2.43a4.7 4.7 0 0 0 1.15 1.77a4.8 4.8 0 0 0 1.77 1.15a7.3 7.3 0 0 0 2.43.47C8.94 22 9.28 22 12 22s3.06 0 4.12-.06a7.3 7.3 0 0 0 2.43-.47a4.7 4.7 0 0 0 1.77-1.15a4.85 4.85 0 0 0 1.16-1.77a7.6 7.6 0 0 0 .46-2.43c0-1.06.06-1.4.06-4.12s0-3.06-.06-4.12M20.14 16a5.6 5.6 0 0 1-.34 1.86a3.06 3.06 0 0 1-.75 1.15a3.2 3.2 0 0 1-1.15.75a5.6 5.6 0 0 1-1.86.34c-1 .05-1.37.06-4 .06s-3 0-4-.06a5.7 5.7 0 0 1-1.94-.3a3.3 3.3 0 0 1-1.1-.75a3 3 0 0 1-.74-1.15a5.5 5.5 0 0 1-.4-1.9c0-1-.06-1.37-.06-4s0-3 .06-4a5.5 5.5 0 0 1 .35-1.9A3 3 0 0 1 5 5a3.1 3.1 0 0 1 1.1-.8A5.7 5.7 0 0 1 8 3.86c1 0 1.37-.06 4-.06s3 0 4 .06a5.6 5.6 0 0 1 1.86.34a3.06 3.06 0 0 1 1.19.8a3.1 3.1 0 0 1 .75 1.1a5.6 5.6 0 0 1 .34 1.9c.05 1 .06 1.37.06 4s-.01 3-.06 4M12 6.87A5.13 5.13 0 1 0 17.14 12A5.12 5.12 0 0 0 12 6.87m0 8.46A3.33 3.33 0 1 1 15.33 12A3.33 3.33 0 0 1 12 15.33" />
-        </symbol>
-        <symbol id="twitter" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M22.991 3.95a1 1 0 0 0-1.51-.86a7.5 7.5 0 0 1-1.874.794a5.15 5.15 0 0 0-3.374-1.242a5.23 5.23 0 0 0-5.223 5.063a11.03 11.03 0 0 1-6.814-3.924a1.01 1.01 0 0 0-.857-.365a1 1 0 0 0-.785.5a5.28 5.28 0 0 0-.242 4.769l-.002.001a1.04 1.04 0 0 0-.496.89a3 3 0 0 0 .027.439a5.2 5.2 0 0 0 1.568 3.312a1 1 0 0 0-.066.77a5.2 5.2 0 0 0 2.362 2.922a7.5 7.5 0 0 1-3.59.448A1 1 0 0 0 1.45 19.3a12.94 12.94 0 0 0 7.01 2.061a12.79 12.79 0 0 0 12.465-9.363a12.8 12.8 0 0 0 .535-3.646l-.001-.2a5.77 5.77 0 0 0 1.532-4.202m-3.306 3.212a1 1 0 0 0-.234.702c.01.165.009.331.009.488a10.8 10.8 0 0 1-.454 3.08a10.685 10.685 0 0 1-10.546 7.93a11 11 0 0 1-2.55-.301a9.5 9.5 0 0 0 2.942-1.564a1 1 0 0 0-.602-1.786a3.2 3.2 0 0 1-2.214-.935q.224-.042.445-.105a1 1 0 0 0-.08-1.943a3.2 3.2 0 0 1-2.25-1.726a5 5 0 0 0 .545.046a1.02 1.02 0 0 0 .984-.696a1 1 0 0 0-.4-1.137a3.2 3.2 0 0 1-1.425-2.673q0-.1.006-.198a13 13 0 0 0 8.21 3.48a1.02 1.02 0 0 0 .817-.36a1 1 0 0 0 .206-.867a3.2 3.2 0 0 1-.087-.729a3.23 3.23 0 0 1 3.226-3.226a3.18 3.18 0 0 1 2.345 1.02a.99.99 0 0 0 .921.298a9 9 0 0 0 1.212-.322a6.7 6.7 0 0 1-1.026 1.524" />
-        </symbol>
-        <symbol id="skype" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M15.14 11.813a5 5 0 0 0-1.292-.593c-.28-.085-.59-.168-.91-.247c-.28-.078-.612-.158-1.022-.248a9.3 9.3 0 0 1-1.436-.424a1.5 1.5 0 0 1-.616-.447a.84.84 0 0 1-.16-.566a.97.97 0 0 1 .205-.597a1.6 1.6 0 0 1 .7-.475A4 4 0 0 1 12.031 8a3.8 3.8 0 0 1 1.106.146a2.1 2.1 0 0 1 .663.322a1.2 1.2 0 0 1 .325.343a1 1 0 1 0 1.761-.948a3.15 3.15 0 0 0-.837-.958a4 4 0 0 0-1.319-.669A5.8 5.8 0 0 0 12.032 6a6 6 0 0 0-2.145.35A3.55 3.55 0 0 0 8.31 7.492a2.98 2.98 0 0 0-.604 1.797a2.84 2.84 0 0 0 .58 1.792a3.5 3.5 0 0 0 1.438 1.072a11 11 0 0 0 1.307.408c.008.003.014.01.022.012c.192.058.498.135.94.23c.173.038.335.079.497.12c.016.004.039.009.054.014l.018.002c.248.064.487.129.706.196a3 3 0 0 1 .763.344a1.1 1.1 0 0 1 .363.368a1.2 1.2 0 0 1 .118.585a1.15 1.15 0 0 1-.214.732a1.76 1.76 0 0 1-.802.585a3.8 3.8 0 0 1-1.487.252a3.7 3.7 0 0 1-1.703-.344a1.76 1.76 0 0 1-.616-.547a1 1 0 0 1-.202-.503a1 1 0 0 0-2 0a2.94 2.94 0 0 0 .556 1.64a3.8 3.8 0 0 0 1.342 1.187a5.6 5.6 0 0 0 2.623.567a5.7 5.7 0 0 0 2.254-.405a3.7 3.7 0 0 0 1.665-1.273a3.15 3.15 0 0 0 .584-1.926a3.1 3.1 0 0 0-.375-1.53a3.2 3.2 0 0 0-.997-1.053m7.221 1.878A10.49 10.49 0 0 0 10.31 1.64a6.499 6.499 0 0 0-8.67 8.67a10.49 10.49 0 0 0 12.05 12.05a6.499 6.499 0 0 0 8.67-8.67M16.5 21a4.5 4.5 0 0 1-2.17-.558a1 1 0 0 0-.677-.106A8.492 8.492 0 0 1 3.5 12a8.6 8.6 0 0 1 .164-1.654a1 1 0 0 0-.106-.677A4.5 4.5 0 0 1 9.67 3.558a1 1 0 0 0 .678.106A8.492 8.492 0 0 1 20.5 12a8.6 8.6 0 0 1-.164 1.654a1 1 0 0 0 .106.677A4.5 4.5 0 0 1 16.5 21" />
-        </symbol>
-        <symbol id="linkedin" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M17.5 8.999a5.4 5.4 0 0 0-2.565.645A1 1 0 0 0 14 8.999h-4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-5.5a1 1 0 1 1 2 0v5.5a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-7.5a5.507 5.507 0 0 0-5.5-5.5m3.5 12h-2v-4.5a3 3 0 1 0-6 0v4.5h-2v-10h2v.703a1 1 0 0 0 1.781.625A3.483 3.483 0 0 1 21 14.5Zm-14-12H3a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1m-1 12H4v-10h2ZM5.015 1.542a3.233 3.233 0 1 0-.057 6.457h.028a3.233 3.233 0 1 0 .029-6.457m-.029 4.457h-.028a1.222 1.222 0 0 1-1.37-1.228c0-.747.56-1.229 1.427-1.229A1.234 1.234 0 0 1 6.41 4.771c0 .746-.56 1.228-1.425 1.228" />
-        </symbol>
-        <symbol id="dribbble" viewBox="0 0 24 24">
-            <path fill="currentColor"
-                d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m0 2a7.94 7.94 0 0 1 5.51 2.22a25 25 0 0 1-4.83 2.18a29 29 0 0 0-2.87-4.09A8 8 0 0 1 12 4M7.89 5.15A27 27 0 0 1 10.7 9a25 25 0 0 1-6 .74h-.36a8 8 0 0 1 3.55-4.59M6 17.31A7.9 7.9 0 0 1 4 12v-.29h.68a26.7 26.7 0 0 0 7-1c.32.61.62 1.24.91 1.89a14.3 14.3 0 0 0-4.29 2.41l-.3.24a21 21 0 0 0-2 2.06M12 20a7.9 7.9 0 0 1-4.47-1.37a18 18 0 0 1 1.56-1.58l.32-.27a12.6 12.6 0 0 1 4-2.27a32 32 0 0 1 1.4 5A8.1 8.1 0 0 1 12 20m4.63-1.49a35 35 0 0 0-1.28-4.46h.34a.25.25 0 0 1 .12 0h.69a9.4 9.4 0 0 1 3.09.53a7.94 7.94 0 0 1-2.96 3.93M16.5 12h-.62a1.6 1.6 0 0 0-.39 0a7 7 0 0 0-.81.1h-.1c-.29-.67-.59-1.32-.92-2a26.6 26.6 0 0 0 5.13-2.4A8 8 0 0 1 20 12v.51a11.5 11.5 0 0 0-3.5-.51" />
-        </symbol>
-        <symbol id="search" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-            <path fill="currentColor"
-                d="M19 3C13.488 3 9 7.488 9 13c0 2.395.84 4.59 2.25 6.313L3.281 27.28l1.439 1.44l7.968-7.969A9.922 9.922 0 0 0 19 23c5.512 0 10-4.488 10-10S24.512 3 19 3zm0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8s-8-3.57-8-8s3.57-8 8-8z" />
-        </symbol>
-        <symbol xmlns="http://www.w3.org/2000/svg" id="close" viewBox="0 0 16 16">
-            <path
-                d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-        </symbol>
-    </svg>
 
-    <div class="preloader text-white fs-6 text-uppercase overflow-hidden"></div>
+<style>
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--g);z-index:60;box-shadow:0 0 12px var(--g)}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#66fd0f14,transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px;transition:opacity .3s}
+@media(hover:none){#glow{display:none}}
+.nav{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.solid{background:#0f0e10e6;backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+.logo{font-size:22px;font-weight:600;text-decoration:none;letter-spacing:.3px}.logo b{color:var(--g);font-weight:600}
+.links{display:flex;gap:2px;margin-inline-start:auto}
+.links a{text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px;color:#ddd;transition:color .2s}
+.links a:hover,.links a.on{color:var(--g)}
+.lang{min-height:44px;padding:0 16px;border-radius:60px;border:1px solid #ffffff40;background:transparent;color:#fff;font:600 15px "IBM Plex Sans Arabic","Space Grotesk",sans-serif;cursor:pointer}
+.lang:hover{border-color:var(--g);color:var(--g)}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid #ffffff30;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:860px){
+ .burger{display:grid;place-items:center}.links{margin:0}
+ .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:#0f0e10f7;padding:12px clamp(16px,3vw,40px) 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
+ .links.open{transform:none}.links a{padding:14px 8px;font-size:18px;border-bottom:1px solid var(--line)}
+ .lang{margin-inline-start:auto}}
+</style>
+<div id="prog"></div><div id="glow"></div>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Saleh <b>Safi</b></a>
+    <div class="links" id="links">
+      <a href="#about"><span class="en">About</span><span class="ar">نبذة</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
+      <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
+      <a href="#work"><span class="en">Portfolio</span><span class="ar">الأعمال</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a>
+    </div>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language"><span class="en">العربية</span><span class="ar">English</span></button>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
 
-    <nav id="header-nav" class="navbar navbar-expand-lg py-4" data-bs-theme="dark">
-        <div class="container-fluid padding-side">
-            <a class="navbar-brand" href="index.html"><img src="img/logo.png" alt="logo"></a>
+<style>
+.hero{position:relative;overflow:hidden;margin-top:-76px;padding-top:76px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at 85% 20%,#4a1e6b88,transparent 70%),radial-gradient(40% 55% at 10% 90%,#1b4d1288,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center;min-height:min(88vh,820px);padding-block:40px 70px}
+.hi{color:var(--g);font-size:clamp(18px,2vw,24px);font-weight:600;margin:0 0 12px;letter-spacing:.5px}
+.hero h1{font-size:clamp(30px,3.8vw,48px);line-height:1.12;margin:0 0 18px;font-weight:500;text-wrap:balance}
+.type{font-size:clamp(18px,2vw,22px);color:#fff;margin:0 0 18px;min-height:1.6em}
+.type span{color:var(--g)}.type i{display:inline-block;width:2px;height:1.1em;background:var(--g);vertical-align:-3px;margin-inline-start:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sub{color:var(--soft);font-size:17px;max-width:54ch;margin:0 0 32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(22px,4vw,48px);margin-top:44px;flex-wrap:wrap}
+.facts b{display:block;font-size:clamp(30px,3.4vw,40px);line-height:1;font-weight:600;color:var(--g)}
+.facts span{font-size:14px;color:var(--soft)}
+.por{position:relative;width:min(100%,470px);aspect-ratio:1;justify-self:center;perspective:900px}
+.tilt{position:absolute;inset:0;transition:transform .2s ease-out;transform-style:preserve-3d}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic{position:absolute;inset:11%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 30% 25%,#3a2a52,#141218);display:grid;place-items:center;box-shadow:0 30px 80px #0009}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .mono{font-size:clamp(64px,10vw,110px);font-weight:600;color:var(--g);display:none}
+.pic.noimg .mono{display:block}
+.badge{position:absolute;background:#1a181ee6;border:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 14px;border-radius:14px;font-size:14px;display:flex;gap:8px;align-items:center;white-space:nowrap;transform:translateZ(40px);animation:float 5s ease-in-out infinite}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.b1{top:8%;inset-inline-end:-2%}.b2{bottom:10%;inset-inline-start:-4%;animation-delay:-2.5s}
+@keyframes float{50%{translate:0 -10px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:24px}.por{width:min(82vw,360px);order:-1}.b1{inset-inline-end:0}.b2{inset-inline-start:0}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="rv">
+      <p class="hi"><span class="en">Hi, I'm Saleh Safi</span><span class="ar">مرحباً، أنا صالح صافي</span></p>
+      <h1><span class="en">Designing Dreams, Developing Realities</span><span class="ar">أصمّم الأحلام، وأطوّر الواقع</span></h1>
+      <p class="type" aria-live="polite"><span class="en">I'm a </span><span class="ar">أنا </span><span id="typed"></span><i></i></p>
+      <p class="sub"><span class="en">Welcome to my creative space. I'm an M.S. Data Science student and Graduate Teaching Assistant at the University of Oregon, and a full‑stack developer building digital solutions that empower, connect and inspire.</span><span class="ar">أهلاً بك في مساحتي الإبداعية. أنا طالب ماجستير علم البيانات ومساعد تدريس في جامعة أوريغون، ومطوّر ويب متكامل أبني حلولاً رقمية تُمكّن وتربط وتُلهم.</span></p>
+      <div class="cta">
+        <a class="btn fill" href="#work"><span class="en">View all works</span><span class="ar">شاهد كل الأعمال</span> →</a>
+        <a class="btn" href="#contact"><span class="en">Get in touch</span><span class="ar">تواصل معي</span></a>
+      </div>
+      <div class="facts">
+        <div><b data-n="7">0</b><span class="en">roles &amp; positions</span><span class="ar">وظائف ومناصب</span></div>
+        <div><b data-n="12">0</b><span class="en">projects shipped</span><span class="ar">مشروعاً منجزاً</span></div>
+      </div>
+    </div>
+    <div class="por rv" id="por" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <svg class="ring" viewBox="0 0 400 400"><circle cx="200" cy="200" r="188" fill="none" stroke="#66fd0f" stroke-width="7" stroke-dasharray="26 16" stroke-linecap="round"/><circle cx="200" cy="200" r="198" fill="none" stroke="#7b3fe4" stroke-opacity=".35" stroke-width="1"/></svg>
+        <div class="pic"><img src="img/Saleh.jpeg" alt="Saleh Safi" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="mono">SS</span></div>
+        <div class="badge b1"><span class="en">Graduate TA · UO</span><span class="ar">مساعد تدريس · جامعة أوريغون</span></div>
+        <div class="badge b2"><span class="en">React · Python · R</span><span class="ar">React · Python · R</span></div>
+      </div>
+    </div>
+  </div>
+</header>
 
-            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="offcanvas"
-                data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
-                aria-labelledby="offcanvasNavbarLabel">
-                <div class="offcanvas-header">
-                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
-                    <button type="button" class="btn-close text-reset shadow-none" data-bs-dismiss="offcanvas"
-                        aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body">
-                    <ul class="navbar-nav text-center align-items-center justify-content-end flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link active pe-lg-5" aria-1current="page" href="index.html">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link pe-lg-5" href="about.html">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link pe-lg-5" href="portfolio-masonary.html">Portfolio</a>
-                        </li>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.about p{font-size:17px;color:#ddd;margin:0 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:14px;padding:7px 14px;border-radius:60px;border:1px solid var(--line);color:var(--soft);transition:border-color .2s,color .2s}
+.tags span:hover{border-color:var(--g);color:var(--g)}
+.ed{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin-bottom:16px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.ed:hover{border-color:#66fd0f66;transform:translateY(-3px)}
+.ed small{color:var(--g);font-size:14px;font-weight:500}
+.ed h3{margin:6px 0 2px;font-size:21px;font-weight:500;line-height:1.3}
+.ed .w{color:var(--soft);margin:0 0 10px}
+.ed p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <p class="kick"><span class="en">About me</span><span class="ar">نبذة عني</span></p>
+      <h2><span class="en">Problem‑solving, creativity and technology.</span><span class="ar">حلّ المشكلات، والإبداع، والتقنية.</span></h2>
+      <p class="en">I enjoy blending problem‑solving, creativity and technology to create meaningful digital solutions. My path started in Gaza — leading a volunteer team and building websites — and grew into full‑stack development, data science and teaching.</p>
+      <p class="ar">أستمتع بالجمع بين حل المشكلات والإبداع والتقنية لصنع حلول رقمية ذات معنى. بدأت رحلتي من غزة، بقيادة فريق تطوعي وبناء المواقع، ثم توسّعت نحو التطوير المتكامل وعلم البيانات والتدريس.</p>
+      <p class="en">Today I work across React and Flask web apps, Python and R analysis, Bayesian modeling and interactive maps, and I support students as a Graduate Teaching Assistant.</p>
+      <p class="ar">أعمل اليوم على تطبيقات ويب بـ React وFlask، وتحليل البيانات بـ Python وR، والنمذجة البايزية والخرائط التفاعلية، وأساعد الطلاب كمساعد تدريس في الدراسات العليا.</p>
+      <div class="tags">
+        <span class="en">Photography</span><span class="ar">التصوير</span><span class="en">Sketching</span><span class="ar">الرسم</span><span class="en">Video design</span><span class="ar">تصميم الفيديو</span><span class="en">Travel</span><span class="ar">السفر</span><span class="en">ArcGIS storytelling</span><span class="ar">القصص الخرائطية</span><span class="en">AI &amp; data science</span><span class="ar">الذكاء الاصطناعي</span>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="ed"><small><span class="en">2026 – 2027 · expected June 2027</span><span class="ar">٢٠٢٦ – ٢٠٢٧ · التخرّج المتوقع يونيو ٢٠٢٧</span></small>
+        <h3><span class="en">M.S. in Data Science</span><span class="ar">ماجستير علم البيانات</span></h3><p class="w"><span class="en">University of Oregon</span><span class="ar">جامعة أوريغون</span></p>
+        <p><span class="en">Machine learning, AI, Bayesian statistics, survival analysis.</span><span class="ar">تعلّم الآلة، الذكاء الاصطناعي، الإحصاء البايزي، تحليل البقاء.</span></p></div>
+      <div class="ed"><small>2022 – 2026</small>
+        <h3><span class="en">B.A. in Computer Science &amp; Mathematics</span><span class="ar">بكالوريوس علوم الحاسوب والرياضيات</span></h3><p class="w"><span class="en">The College of Wooster · minor in Data Science</span><span class="ar">كلية ووستر · تخصص فرعي في علم البيانات</span></p>
+        <p><span class="en">Wooster Scholarship and Access Scholarship recipient.</span><span class="ar">حاصل على منحة ووستر ومنحة Access.</span></p></div>
+    </div>
+  </div>
+</section>
 
-                    </ul>
-                    <ul class="d-flex d-lg-none list-unstyled justify-content-center mt-4">
-                        <!-- <li>
-                            <a class="nav-link mx-2" href="#">
-                                <svg class="social-icon" width="24" height="24">
-                                    <use xlink:href="#facebook"></use>
-                                </svg>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="nav-link mx-2" href="#">
-                                <svg class="social-icon" width="24" height="24">
-                                    <use xlink:href="#instagram"></use>
-                                </svg>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="nav-link mx-2" href="#">
-                                <svg class="social-icon" width="24" height="24">
-                                    <use xlink:href="#twitter"></use>
-                                </svg>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="nav-link mx-2" href="#">
-                                <svg class="social-icon" width="24" height="24">
-                                    <use xlink:href="#skype"></use>
-                                </svg>
-                            </a>
-                        </li> -->
-                        <li>
-                            <a class="nav-link mx-2" href="https://www.linkedin.com/in/saleh-j-safi/">
-                                <svg class="social-icon" width="24" height="24">
-                                    <use xlink:href="#linkedin"></use>
-                                </svg>
-                            </a>
-                        </li>
-                        <!-- <li>
-                            <a class="nav-link mx-2" href="#">
-                                <svg class="social-icon" width="24" height="24">
-                                    <use xlink:href="#dribbble"></use>
-                                </svg>
-                            </a>
-                        </li> -->
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </nav>
+<style>
+.exp{background:var(--bg2)}
+.xp{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.tabs{display:flex;flex-direction:column;border-inline-start:2px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:14px 18px;margin-inline-start:-2px;border-inline-start:2px solid transparent;transition:background .2s,border-color .2s;display:block}
+.tabs button b{display:block;font-weight:500;font-size:16px;line-height:1.35}
+.tabs button small{color:var(--soft);font-size:13px}
+.tabs button:hover{background:#ffffff08}
+.tabs button[aria-selected=true]{border-color:var(--g);background:#66fd0f0f}.tabs button[aria-selected=true] b{color:var(--g)}
+.tabs button:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px);min-height:340px;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.panel h3{font-size:clamp(22px,2.4vw,28px);font-weight:500;margin:0;line-height:1.25}
+.panel .org{color:var(--g);font-size:17px;margin:4px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.meta span{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:60px;padding:4px 12px;white-space:nowrap}
+.panel ul{margin:0 0 20px;padding-inline-start:0;list-style:none;display:grid;gap:10px}
+.panel li{position:relative;padding-inline-start:22px;color:#ddd}
+.panel li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;padding:5px 11px;border-radius:8px;background:#ffffff0a;border:1px solid var(--line);color:#ddd}
+.now{color:#0f0e10;background:var(--g);border-radius:60px;padding:1px 8px;font-size:11px;font-weight:700;margin-inline-start:6px;vertical-align:2px}
+@media(max-width:860px){.xp{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;border:0;border-bottom:2px solid var(--line);scroll-snap-type:x mandatory}.tabs button{flex:none;scroll-snap-align:start;margin:0 0 -2px;border:0;border-bottom:2px solid transparent;max-width:230px}.tabs button[aria-selected=true]{border-color:var(--g)}}
+</style>
+<section class="band exp" id="experience">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><span class="en">Experience</span><span class="ar">الخبرات</span></p>
+      <h2><span class="en">Where I've worked and led.</span><span class="ar">أين عملت وقُدت.</span></h2>
+      <p class="lead"><span class="en">Seven roles across teaching, web development, events and community leadership. Pick a role to see the details.</span><span class="ar">سبعة أدوار في التدريس وتطوير الويب وتنظيم الفعاليات والقيادة المجتمعية. اختر دوراً لعرض التفاصيل.</span></p>
+    </div>
+    <div class="xp rv">
+      <div class="tabs" role="tablist" id="tabs" aria-label="Experience"></div>
+      <div class="panel" role="tabpanel" id="panel"></div>
+    </div>
+  </div>
+</section>
 
-    <section id="hero" class="padding-medium pt-1 position-relative">
-        <div class="container text-white">
-            <div class="row flex-row-reverse  align-items-center pt-3">
-                <div class="col-lg-6 text-center " data-aos="fade-up" data-aos-duration="1400">
-                    <div class="position-relative">
-                        <img src="img/Saleh.jpeg" alt="img" class="img-fluid rounded-circle w-100 p-5">
-                        <div class="position-absolute top-0">
-                            <img src="images/banner-img-border.png" alt="img"
-                                class="img-fluid rounded-circle animated-border">
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 mt-5 mt-md-1">
-                    <p class="letter-space text-primary fw-semibold fs-3" data-aos="fade-up" data-aos-duration="1000">
-                        Hi, I’m Saleh Safi
-                    </p>
-                    <h2 class="banner-size fw-medium display-3 my-4" data-aos="fade-up" data-aos-duration="1200">
-                        Designing Dreams, Developing Realities
-                    </h2>
-                    <p data-aos="fade-up" data-aos-duration="1400">
-                        Welcome to my creative space. I’m Saleh Safi, a passionate computer science student and
-                        aspiring full-stack
-                        developer, dedicated to building digital solutions that empower, connect, and inspire.
-                    </p>
-                    <a href="portfolio-masonary.html" class="btn btn-outline-primary mt-2 position-relative pe-5"
-                        data-aos="fade-up" data-aos-duration="1600">
-                        view all works
-                        <div class="position-absolute top-50 end-0 translate-middle-y me-3">
-                            <svg class="arrow-right p-1" width="28" height="28">
-                                <use xlink:href="#arrow-right"></use>
-                            </svg>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:border-color .3s,transform .3s}
+.sg:hover{border-color:#66fd0f66;transform:translateY(-4px)}
+.sg h3{margin:0 0 16px;font-size:18px;font-weight:500}
+.bar{margin-bottom:13px}
+.bar div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.bar em{font-style:normal;color:var(--soft);font-size:13px}
+.bar i{display:block;height:6px;border-radius:6px;background:#ffffff12;overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--g),#b6ff7a);border-radius:6px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+html[dir=rtl] .bar i::after{transform-origin:right}
+.sg.in .bar i::after,.rv.in .bar i::after{transform:scaleX(1)}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><span class="en">Skills</span><span class="ar">المهارات</span></p>
+      <h2><span class="en">From front ends to statistical models.</span><span class="ar">من الواجهات إلى النماذج الإحصائية.</span></h2>
+      <p class="lead"><span class="en">The tools I reach for every week.</span><span class="ar">الأدوات التي أستخدمها كل أسبوع.</span></p>
+    </div>
+    <div class="sk">
+      <div class="sg rv"><h3><span class="en">Programming languages</span><span class="ar">لغات البرمجة</span></h3>
+        <div class="bar"><div><span>JavaScript</span><em class="en">Proficient</em><em class="ar">متمكّن</em></div><i style="--w:88%"></i></div>
+        <div class="bar"><div><span>C / C++ / C#</span><em class="en">Proficient</em><em class="ar">متمكّن</em></div><i style="--w:85%"></i></div>
+        <div class="bar"><div><span>Python</span><em class="en">Intermediate</em><em class="ar">متوسط</em></div><i style="--w:65%"></i></div>
+        <div class="bar"><div><span>Java</span><em class="en">Intermediate</em><em class="ar">متوسط</em></div><i style="--w:60%"></i></div>
+        <div class="chips" style="margin-top:16px"><span>R</span><span>SQL</span></div></div>
+      <div class="sg rv"><h3><span class="en">Web development</span><span class="ar">تطوير الويب</span></h3><div class="chips"><span>React</span><span>Flask</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span><span>Bootstrap</span><span>jQuery</span><span>WordPress</span><span>Squarespace</span><span>SEO</span></div></div>
+      <div class="sg rv"><h3><span class="en">Data science &amp; statistics</span><span class="ar">علم البيانات والإحصاء</span></h3><div class="chips"><span>Pandas</span><span>RStudio</span><span>brms</span><span>dplyr</span><span>tidyr</span><span>ggplot2</span><span>EDA</span><span>Bayesian modeling</span><span>Regression</span><span>Survival analysis</span><span>Streamlit</span></div></div>
+      <div class="sg rv"><h3><span class="en">Machine learning &amp; AI</span><span class="ar">تعلّم الآلة والذكاء الاصطناعي</span></h3><div class="chips"><span>Supervised learning</span><span>Unsupervised learning</span><span>Classification</span><span>Clustering</span><span>Reinforcement learning</span><span>Gemini API</span></div></div>
+      <div class="sg rv"><h3><span class="en">Maps, APIs &amp; tools</span><span class="ar">الخرائط والأدوات</span></h3><div class="chips"><span>ArcGIS StoryMaps</span><span>Leaflet.js</span><span>Google Places API</span><span>Git / GitHub</span><span>Figma</span><span>Photoshop</span><span>Unity</span></div></div>
+      <div class="sg rv"><h3><span class="en">Ways of working</span><span class="ar">أسلوب العمل</span></h3><div class="chips"><span class="en">Leadership</span><span class="ar">القيادة</span><span class="en">Remote collaboration</span><span class="ar">العمل عن بُعد</span><span>Agile</span><span class="en">Project management</span><span class="ar">إدارة المشاريع</span><span class="en">Event planning</span><span class="ar">تنظيم الفعاليات</span><span class="en">Teaching</span><span class="ar">التدريس</span></div></div>
+    </div>
+  </div>
+</section>
 
-    <section id="socials" class="position-fixed bottom-0 start-0 ms-5 mb-5">
-        <ul class="d-none d-lg-block list-unstyled justify-content-center">
-            <!-- <li>
-                <a class="nav-link mb-3" href="#">
-                    <svg class="social-icon" width="24" height="24">
-                        <use xlink:href="#facebook"></use>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a class="nav-link mb-3" href="#">
-                    <svg class="social-icon" width="24" height="24">
-                        <use xlink:href="#instagram"></use>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a class="nav-link mb-3" href="#">
-                    <svg class="social-icon" width="24" height="24">
-                        <use xlink:href="#twitter"></use>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a class="nav-link mb-3" href="#">
-                    <svg class="social-icon" width="24" height="24">
-                        <use xlink:href="#skype"></use>
-                    </svg>
-                </a>
-            </li>-->
-            <li>
-                <a class="nav-link mb-3" href="https://www.linkedin.com/in/saleh-j-safi/">
-                    <svg class="social-icon" width="24" height="24">
-                        <use xlink:href="#linkedin"></use>
-                    </svg>
-                </a>
-            </li>
-            <!-- <li>
-                <a class="nav-link mb-3" href="#">
-                    <svg class="social-icon" width="24" height="24">
-                        <use xlink:href="#dribbble"></use>
-                    </svg>
-                </a>
-            </li> -->
-        </ul>
-    </section>
+<style>
+.work{background:var(--bg2)}
+.wbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:-14px 0 30px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 18px;border-radius:60px;border:1px solid var(--line);background:transparent;color:#ddd;font:500 15px inherit;font-family:inherit;cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--g)}
+.filters button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#0f0e10}
+.search{margin-inline-start:auto;min-height:44px;width:min(100%,260px);padding:0 16px;border-radius:60px;border:1px solid var(--line);background:var(--card);color:#fff;font:16px inherit;font-family:inherit}
+.search:focus{outline:none;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.pj{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.pj:hover,.pj:focus-visible{transform:translateY(-6px);border-color:#66fd0f88;box-shadow:0 20px 50px #66fd0f14}
+.pj:focus-visible{outline:2px solid var(--g)}
+.cv{aspect-ratio:16/10;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a1840,#0f2a10)}
+.cv img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.pj:hover .cv img{transform:scale(1.06)}
+.cv b{position:absolute;inset:0;display:none;place-items:center;font-size:24px;font-weight:600;color:var(--g);padding:20px;text-align:center}
+.cv.noimg b{display:grid}
+.cv .more{position:absolute;bottom:12px;inset-inline-end:12px;background:var(--g);color:#0f0e10;font-size:13px;font-weight:600;padding:6px 12px;border-radius:60px;opacity:0;transform:translateY(8px);transition:all .3s}
+.pj:hover .more,.pj:focus-visible .more{opacity:1;transform:none}
+.pb{padding:18px 20px 22px;display:flex;flex-direction:column;gap:5px;flex:1}
+.pb small{color:var(--g);font-size:13px;font-weight:500}
+.pb h3{margin:0;font-size:19px;font-weight:500;line-height:1.3}
+.pb p{margin:0;color:var(--soft);font-size:15px}
+.empty{color:var(--soft);padding:30px 0;display:none}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kick"><span class="en">Portfolio</span><span class="ar">الأعمال</span></p>
+      <h2><span class="en">Here's a glimpse of what I've created.</span><span class="ar">لمحة عن الأعمال التي صنعتها.</span></h2>
+      <p class="lead"><span class="en">Nonprofit websites, React apps, data dashboards, map stories and Unity games. Click any project for details.</span><span class="ar">مواقع لمؤسسات غير ربحية، تطبيقات React، لوحات بيانات، قصص خرائطية وألعاب Unity. اضغط على أي مشروع لعرض التفاصيل.</span></p>
+    </div>
+    <div class="wbar">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-f="all" aria-pressed="true"><span class="en">All</span><span class="ar">الكل</span></button>
+        <button type="button" data-f="web" aria-pressed="false"><span class="en">Websites</span><span class="ar">مواقع</span></button>
+        <button type="button" data-f="data" aria-pressed="false"><span class="en">Data &amp; maps</span><span class="ar">بيانات وخرائط</span></button>
+        <button type="button" data-f="game" aria-pressed="false"><span class="en">Games</span><span class="ar">ألعاب</span></button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Search projects…" aria-label="Search projects">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty"><span class="en">No projects match your search.</span><span class="ar">لا توجد مشاريع تطابق البحث.</span></p>
+  </div>
+</section>
 
-    <!-- script ================================================== -->
-    <script src="js/jquery-1.11.0.min.js"></script>
+<style>
+.contact{text-align:center;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 70% at 50% 100%,#4a1e6b66,transparent 70%);pointer-events:none}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(28px,3.4vw,42px)}.contact h2 b{color:var(--g);font-weight:500}
+.contact .lead{margin-inline:auto}
+.contact .cta{justify-content:center}
+.foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:24px 0}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#top-btn{position:fixed;bottom:22px;inset-inline-end:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--g);background:#0f0e10dd;color:var(--g);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+#top-btn.show{opacity:1;pointer-events:auto}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--g);color:#0f0e10;font-weight:600;padding:12px 20px;border-radius:60px;transition:transform .35s;z-index:80}
+#toast.show{transform:translate(-50%,0)}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap rv">
+    <p class="kick"><span class="en">Contact</span><span class="ar">تواصل</span></p>
+    <h2><span class="en">Let's build something <b>together</b>.</span><span class="ar">لنبنِ شيئاً <b>معاً</b>.</span></h2>
+    <p class="lead"><span class="en">Open to internships, research and web development opportunities. The fastest way to reach me is LinkedIn.</span><span class="ar">منفتح على فرص التدريب والبحث وتطوير الويب. أسرع طريقة للتواصل معي عبر LinkedIn.</span></p>
+    <div class="cta">
+      <a class="btn fill" href="https://www.linkedin.com/in/saleh-j-safi/" target="_blank" rel="noopener"><span class="en">Message me on LinkedIn</span><span class="ar">راسلني على LinkedIn</span> ↗</a>
+      <a class="btn" href="https://github.com/salehsafi" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="btn" type="button" id="copyBtn"><span class="en">Copy profile link</span><span class="ar">نسخ رابط البروفايل</span></button>
+      <!-- Add your email: <a class="btn" href="mailto:you@example.com">you@example.com</a> -->
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap"><span>© 2026 Saleh Safi</span><span class="en">Designing dreams, developing realities.</span><span class="ar">أصمّم الأحلام، وأطوّر الواقع.</span></div></footer>
+<button id="top-btn" type="button" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
 
-    <!-- Bootstarp script ================================================== -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
-        crossorigin="anonymous"></script>
+<style>
+.modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:18px;background:#000000b3;backdrop-filter:blur(6px)}
+.modal.open{display:grid;animation:fade .25s}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:24px;max-width:720px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.mbox .cv{aspect-ratio:16/9}
+.mx{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:#0f0e10cc;color:#fff;font-size:20px;cursor:pointer;z-index:2}
+.mb{padding:24px clamp(20px,3vw,32px) 30px}
+.mb small{color:var(--g);font-weight:500}
+.mb h3{font-size:26px;font-weight:500;margin:4px 0 10px}
+.mb p{color:#ddd;margin:0 0 18px}
+.mnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mnav .sp{flex:1}
+.mnav button.btn{min-height:44px;padding:0 16px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="mbox">
+    <button class="mx" id="mx" type="button" aria-label="Close">✕</button>
+    <div id="mc"></div>
+  </div>
+</div>
 
-    <!-- Swiper script ================================================== -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+{
+const EXP=[
+ {t:["Graduate Teaching Assistant","مساعد تدريس دراسات عليا"],o:["University of Oregon","جامعة أوريغون"],d:["Sep 2026 – Present","سبتمبر ٢٠٢٦ – حتى الآن"],l:["Eugene, Oregon · On‑site · Part‑time","يوجين، أوريغون · حضوري · دوام جزئي"],now:1,
+  b:[["Support students in data science and statistics courses.","دعم الطلاب في مقررات علم البيانات والإحصاء."],["Work on data monitoring and statistical data analysis.","العمل على مراقبة البيانات والتحليل الإحصائي."]],
+  s:["Statistical Data Analysis","Data Monitoring","Teaching","R","Python"]},
+ {t:["Special Events Intern","متدرّب تنظيم فعاليات"],o:["The College of Wooster","كلية ووستر"],d:["May 2025 – Aug 2026","مايو ٢٠٢٥ – أغسطس ٢٠٢٦"],l:["Ohio · On‑site · Full‑time","أوهايو · حضوري · دوام كامل"],
+  b:[["Contributed to every stage of event planning and execution, from concepts and logistics to managing vendors and leading teams on event day.","المشاركة في كل مراحل التخطيط والتنفيذ، من الفكرة والترتيبات اللوجستية إلى إدارة الموردين وقيادة الفرق يوم الفعالية."],["Helped with timelines, budgets and promotional strategies.","المساعدة في الجداول الزمنية والميزانيات وخطط الترويج."],["Supported post‑event evaluation and feedback for campus and community events.","دعم تقييم الفعاليات وجمع الملاحظات بعدها لفعاليات الحرم الجامعي والمجتمع."]],
+  s:["Leadership","Teamwork","Project management","Budgeting","Problem solving"]},
+ {t:["WordPress Developer & Designer","مطوّر ومصمّم ووردبريس"],o:["Mostaql.com · Freelance","منصة مستقل · عمل حر"],d:["Mar – Jul 2024","مارس – يوليو ٢٠٢٤"],l:["Remote","عن بُعد"],
+  b:[["Optimized site design, SEO and e‑commerce integrations, growing website traffic by 45%.","تحسين التصميم وتهيئة محركات البحث ودمج حلول التجارة الإلكترونية، ما رفع زيارات الموقع ٤٥٪."],["Improved page load speed by 50% on desktop and mobile.","تحسين سرعة تحميل الصفحات بنسبة ٥٠٪ على الحاسوب والجوال."],["Resolved 90% of customer inquiries within 24 hours.","حلّ ٩٠٪ من استفسارات العملاء خلال ٢٤ ساعة."]],
+  s:["WordPress","Squarespace","SEO","E‑commerce","Figma","Photoshop"]},
+ {t:["Frontend Web Developer","مطوّر واجهات أمامية"],o:["Gaza Sky Geeks · Internship","غزة سكاي جيكس · تدريب"],d:["Mar – Jul 2024","مارس – يوليو ٢٠٢٤"],l:["Remote","عن بُعد"],
+  b:[["Built responsive, accessible interfaces with HTML5, CSS3, Bootstrap and Tailwind.","بناء واجهات متجاوبة وسهلة الوصول بـ HTML5 وCSS3 وBootstrap وTailwind."],["Developed reusable React.js components and single‑page apps.","تطوير مكوّنات React.js قابلة لإعادة الاستخدام وتطبيقات صفحة واحدة."],["Collaborated with designers and back‑end teams and optimized UI for speed and compatibility.","التعاون مع المصممين وفرق الخلفية وتحسين الواجهات للسرعة والتوافق."]],
+  s:["React.js","JavaScript ES6+","Tailwind CSS","Bootstrap","HTML5 / CSS3"]},
+ {t:["Frontend Web Developer","مطوّر واجهات أمامية"],o:["Avatar Information Technology · Internship","أفاتار لتكنولوجيا المعلومات · تدريب"],d:["May – Oct 2023","مايو – أكتوبر ٢٠٢٣"],l:["Palestine · On‑site","فلسطين · حضوري"],
+  b:[["Developed and maintained responsive UIs with React.js, Tailwind CSS, Bootstrap and jQuery.","تطوير وصيانة واجهات متجاوبة بـ React.js وTailwind CSS وBootstrap وjQuery."],["Improved engagement rates by 30% through intuitive design and optimized layouts.","رفع معدلات التفاعل ٣٠٪ عبر تصميم سهل وتخطيطات محسّنة."],["Diagnosed and fixed front‑end issues, reducing system downtime by 60%.","تشخيص مشاكل الواجهات وإصلاحها، ما قلّل توقف النظام ٦٠٪."]],
+  s:["React.js","Tailwind CSS","Bootstrap","jQuery","HTML5","JavaScript"]},
+ {t:["Web Developer & Designer","مطوّر ومصمّم ويب"],o:["Hult Prize · University of Palestine","جائزة هالت · جامعة فلسطين"],d:["Jan – Aug 2022","يناير – أغسطس ٢٠٢٢"],l:["On‑site","حضوري"],
+  b:[["Managed the official website for the university's participation in the international Hult Prize competition.","إدارة الموقع الرسمي لمشاركة الجامعة في مسابقة جائزة هالت الدولية."],["Coordinated event logistics for the $1M startup challenge for social impact.","تنسيق الترتيبات اللوجستية لتحدّي الشركات الناشئة بجائزة مليون دولار للأثر الاجتماعي."]],
+  s:["Figma","JavaScript","Web design","Event logistics"]},
+ {t:["Team Leader","قائد فريق"],o:["Amideast · Yolo Volunteer Team","أمديست · فريق Yolo التطوعي"],d:["Aug 2020 – May 2021","أغسطس ٢٠٢٠ – مايو ٢٠٢١"],l:["Gaza · Hybrid · Part‑time","غزة · مدمج · دوام جزئي"],
+  b:[["Co‑founded the Yolo Volunteer Team in Gaza and led community initiatives for social impact.","شاركت في تأسيس فريق Yolo التطوعي في غزة وقدت مبادرات مجتمعية ذات أثر اجتماعي."],["Organized recreational trips to build inclusion within the community.","تنظيم رحلات ترفيهية لتعزيز الدمج داخل المجتمع."],["Facilitated an American Sign Language course for 21 students.","تيسير دورة في لغة الإشارة الأمريكية لـ ٢١ طالباً."]],
+  s:["Leadership","Entrepreneurship","Community building","ASL"]}
+];
+const PJ=[
+ {c:"data",u:"https://tech-careers-dashboard.streamlit.app/",i:"img/thumbs/tech-careers.webp",n:["Tech Careers Intelligence Dashboard","لوحة ذكاء سوق وظائف التقنية"],k:["Python · Streamlit","Python · Streamlit"],p:["Explore hiring demand, salaries, in‑demand skills, industries and remote work across the tech job market.","استكشاف الطلب على التوظيف والرواتب والمهارات المطلوبة والقطاعات والعمل عن بُعد في سوق وظائف التقنية."],a:["Open app","فتح التطبيق"]},
+ {c:"data",u:"https://storymaps.arcgis.com/stories/5d85db67519b485db86e90392f712851",i:"img/thumbs/storymap.webp",n:["Essentials for International Students in Wooster","دليل الطلاب الدوليين في ووستر"],k:["Map story · ArcGIS","قصة خرائطية · ArcGIS"],p:["An interactive map guide to settling in Wooster for new international students.","دليل خرائطي تفاعلي يساعد الطلاب الدوليين الجدد على الاستقرار في ووستر."],a:["Read story","قراءة القصة"]},
+ {c:"web",u:"https://thegazachildrenvillage.org/one-village-2/",i:"img/thumbs/gcv.webp",n:["Gaza Children's Village — One Village","قرية أطفال غزة — قرية واحدة"],k:["Nonprofit website","موقع مؤسسة غير ربحية"],p:["Website for the One Village initiative, which brings education, nourishment and healing to children in Gaza.","موقع مبادرة «قرية واحدة» التي توفّر التعليم والغذاء والتعافي لأطفال غزة."],a:["Visit site","زيارة الموقع"]},
+ {c:"web",u:"https://www.bukrahfoundation.org/",i:"img/thumbs/bukrah.webp",n:["Bukrah Foundation","مؤسسة بكرة"],k:["Nonprofit website","موقع مؤسسة غير ربحية"],p:["Website for a Gaza foundation that sponsors orphans and runs relief programs.","موقع مؤسسة في غزة تكفل الأيتام وتدير برامج إغاثية."],a:["Visit site","زيارة الموقع"]},
+ {c:"web",u:"https://frontend-react-websites.vercel.app/",i:"img/thumbs/ecommerce.webp",n:["ONYX Electronics Store","متجر ONYX للإلكترونيات"],k:["React","React"],p:["E‑commerce storefront for electronics with search, categories and cart.","واجهة متجر إلكترونيات مع بحث وتصنيفات وسلة مشتريات."],a:["Live demo","العرض المباشر"]},
+ {c:"web",u:"https://calender2108.netlify.app/",i:"img/thumbs/calendar.webp",n:["Questlog Calendar","تقويم Questlog"],k:["JavaScript","JavaScript"],p:["Calendar and planner with events, a to‑do list and progress tracking.","تقويم ومخطّط يومي مع أحداث وقائمة مهام وتتبّع للتقدّم."],a:["Live demo","العرض المباشر"]},
+ {c:"web",u:"https://github.com/pjh000104/Personal_Expense_Web_App",i:"img/thumbs/expense-app.webp",n:["Personal Expense Web App","تطبيق المصاريف الشخصية"],k:["Web app · team project","تطبيق ويب · مشروع جماعي"],p:["Budget app for tracking balance and spending by category, built with a team.","تطبيق ميزانية لتتبّع الرصيد والمصاريف حسب الفئة، بنيته مع فريق."],a:["View code","عرض الكود"]},
+ {c:"web",u:"https://salehsafi.github.io/figo/",i:"img/thumbs/figo.webp",n:["Figo","Figo"],k:["HTML · CSS","HTML · CSS"],p:["Responsive landing page for a food delivery brand.","صفحة هبوط متجاوبة لعلامة توصيل طعام."],a:["Live demo","العرض المباشر"]},
+ {c:"web",u:"https://salehsafi.github.io/Enver/",i:"img/thumbs/enver.webp",n:["Enver Studio","استوديو Enver"],k:["HTML · CSS","HTML · CSS"],p:["Landing page for a digital design and development studio.","صفحة هبوط لاستوديو تصميم وتطوير رقمي."],a:["Live demo","العرض المباشر"]},
+ {c:"game",u:"https://play.unity.com/en/games/f9c333b2-0728-441f-8c24-33ed5591a454/scottiegame",i:"img/thumbs/scottie.webp",n:["Scottie Game","لعبة Scottie"],k:["Unity · 2D platformer","Unity · منصّات ثنائية الأبعاد"],p:["College‑themed platformer: jump through levels to raise your GPA and pass classes.","لعبة منصّات بطابع جامعي: اقفز عبر المراحل لترفع معدّلك وتنجح في المواد."],a:["Play","العب"]},
+ {c:"game",u:"https://play.unity.com/en/games/3c423de1-13fb-47d6-b2b7-548b4f15dbeb/new-folder",i:"img/thumbs/unity-game-2.webp",n:["Space Arcade","لعبة الفضاء"],k:["Unity · 2D arcade","Unity · أركيد ثنائي الأبعاد"],p:["Arcade game: pilot your ship and survive the asteroids.","لعبة أركيد: قُد سفينتك ونجُ من الكويكبات."],a:["Play","العب"]},
+ {c:"game",u:"https://play.unity.com/en/games/cbb0ba4a-3501-404a-8408-2ab96e7cb7bb/game3final",i:"img/thumbs/flag-game.webp",n:["Flag Game","لعبة العلم"],k:["Unity · 3D","Unity · ثلاثية الأبعاد"],p:["3D game built in Unity.","لعبة ثلاثية الأبعاد مبنية بـ Unity."],a:["Play","العب"]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=a=>`<span class="en">${esc(a[0])}</span><span class="ar">${esc(a[1])}</span>`;
+const root=document.documentElement;
+const L=()=>root.lang==='ar'?1:0;
+const cover=(p,big)=>`<div class="cv"><img ${big?'':'loading="lazy"'} src="${esc(p.i)}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><b>${esc(p.n[0])}</b>${big?'':`<span class="more">${bi(["Details","التفاصيل"])}</span>`}</div>`;
 
-    <!--iconify script ================================================== -->
-    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+/* experience tabs */
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+tabs.innerHTML=EXP.map((e,i)=>`<button role="tab" id="t${i}" aria-controls="panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}"><b>${bi(e.t)}${e.now?`<span class="now">${bi(["NOW","حالياً"])}</span>`:''}</b><small>${bi(e.o)}</small></button>`).join('');
+const show=i=>{const e=EXP[i];
+ tabs.querySelectorAll('[role=tab]').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ panel.setAttribute('aria-labelledby','t'+i);
+ panel.style.animation='none';void panel.offsetWidth;panel.style.animation='';
+ panel.innerHTML=`<h3>${bi(e.t)}</h3><p class="org">${bi(e.o)}</p><div class="meta"><span>${bi(e.d)}</span><span>${bi(e.l)}</span></div><ul>${e.b.map(x=>`<li>${bi(x)}</li>`).join('')}</ul><div class="chips">${e.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;};
+let cur=0;show(0);
+tabs.addEventListener('click',ev=>{const b=ev.target.closest('[role=tab]');if(b){cur=+b.id.slice(1);show(cur)}});
+tabs.addEventListener('keydown',ev=>{const k=ev.key,rtl=root.dir==='rtl';let d=0;
+ if(k==='ArrowDown'||k===(rtl?'ArrowLeft':'ArrowRight'))d=1;if(k==='ArrowUp'||k===(rtl?'ArrowRight':'ArrowLeft'))d=-1;
+ if(d){ev.preventDefault();cur=(cur+d+EXP.length)%EXP.length;show(cur);document.getElementById('t'+cur).focus()}});
 
+/* projects */
+const grid=document.getElementById('grid'),empty=document.getElementById('empty'),q=document.getElementById('q');
+grid.innerHTML=PJ.map((p,i)=>`<button class="pj rv" data-i="${i}" type="button">${cover(p)}<div class="pb"><small>${bi(p.k)}</small><h3>${bi(p.n)}</h3><p>${bi(p.p)}</p></div></button>`).join('');
+let f='all';
+const filt=()=>{const s=q.value.trim().toLowerCase();let n=0;
+ grid.querySelectorAll('.pj').forEach(el=>{const p=PJ[+el.dataset.i];const txt=[...p.n,...p.k,...p.p].join(' ').toLowerCase();
+  const ok=(f==='all'||p.c===f)&&(!s||txt.includes(s));el.hidden=!ok;el.style.display=ok?'':'none';if(ok){n++;el.classList.add('in')}});
+ empty.style.display=n?'none':'block';};
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));f=b.dataset.f;filt();}));
+q.addEventListener('input',filt);
 
-    <script src="js/plugins.js"></script>
-    <script src="js/script.js"></script>
+/* modal */
+const modal=document.getElementById('modal'),mc=document.getElementById('mc');let mi=0,lastFocus=null;
+const openM=i=>{mi=(i+PJ.length)%PJ.length;const p=PJ[mi];
+ mc.innerHTML=`${cover(p,1)}<div class="mb"><small>${bi(p.k)}</small><h3 id="mt">${bi(p.n)}</h3><p>${bi(p.p)}</p><div class="mnav"><a class="btn fill" href="${esc(p.u)}" target="_blank" rel="noopener">${bi(p.a)} ↗</a><span class="sp"></span><button class="btn" type="button" data-m="-1" aria-label="Previous">${root.dir==='rtl'?'→':'←'}</button><button class="btn" type="button" data-m="1" aria-label="Next">${root.dir==='rtl'?'←':'→'}</button></div></div>`;
+ if(!modal.classList.contains('open')){lastFocus=document.activeElement;modal.classList.add('open');document.body.style.overflow='hidden'}
+ document.getElementById('mx').focus();};
+const closeM=()=>{modal.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+grid.addEventListener('click',e=>{const c=e.target.closest('.pj');if(c)openM(+c.dataset.i)});
+document.getElementById('mx').addEventListener('click',closeM);
+modal.addEventListener('click',e=>{if(e.target===modal)closeM();const m=e.target.closest('[data-m]');if(m)openM(mi+ +m.dataset.m)});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;const rtl=root.dir==='rtl';
+ if(e.key==='Escape')closeM();if(e.key==='ArrowRight')openM(mi+(rtl?-1:1));if(e.key==='ArrowLeft')openM(mi+(rtl?1:-1));});
+
+/* typewriter */
+const ROLES=[["full‑stack developer","data science student","Graduate Teaching Assistant","React & Python builder","community leader from Gaza"],["مطوّر ويب متكامل","طالب علم بيانات","مساعد تدريس دراسات عليا","مطوّر React وPython","قائد مجتمعي من غزة"]];
+const typed=document.getElementById('typed');let ri=0,ci=0,del=false,tm;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{const w=ROLES[L()][ri%ROLES[L()].length];
+ if(reduce){typed.textContent=w;return}
+ ci+=del?-1:1;typed.textContent=w.slice(0,ci);
+ let d=del?40:85;if(!del&&ci===w.length){d=1600;del=true}else if(del&&ci===0){del=false;ri++;d=350}
+ tm=setTimeout(tick,d)};
+tick();
+
+/* language */
+const setLang=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+ document.title=l==='ar'?'صالح صافي — معرض الأعمال':'Saleh Safi — Portfolio';
+ q.placeholder=l==='ar'?'ابحث في المشاريع…':'Search projects…';
+ clearTimeout(tm);ci=0;del=false;tick();
+ try{localStorage.setItem('ss-lang',l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('ss-lang')}catch(e){}
+if(location.hash==='#ar')saved='ar';if(saved==='ar')setLang('ar');
+document.getElementById('langBtn').addEventListener('click',()=>setLang(root.lang==='ar'?'en':'ar'));
+
+/* mobile menu */
+const burger=document.getElementById('burger'),links=document.getElementById('links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰'});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.textContent='☰'}});
+
+/* reveal + counters */
+const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;return}let t0=null;
+ const st=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3))+s;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* scroll: progress, nav, active link, top button */
+const prog=document.getElementById('prog'),nav=document.getElementById('nav'),topBtn=document.getElementById('top-btn');
+const secs=[...document.querySelectorAll('section[id]')];const navA=[...links.querySelectorAll('a')];
+const onScroll=()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ prog.style.width=(h>0?y/h*100:0)+'%';nav.classList.toggle('solid',y>20);topBtn.classList.toggle('show',y>600);
+ let id='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.35)id=s.id});
+ navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+/* cursor glow + portrait tilt */
+const glow=document.getElementById('glow'),tilt=document.getElementById('tilt'),por=document.getElementById('por');
+if(!reduce&&matchMedia('(hover:hover)').matches){
+ addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+  const r=por.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  if(Math.abs(x)<1.2&&Math.abs(y)<1.2)tilt.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;else tilt.style.transform='';},{passive:true});}
+
+/* copy + toast */
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+document.getElementById('copyBtn').addEventListener('click',async()=>{const url='https://www.linkedin.com/in/saleh-j-safi/';
+ try{await navigator.clipboard.writeText(url);say(L()?'تم نسخ الرابط ✓':'Link copied ✓')}catch(e){say(url)}});
+}
+</script>
 </body>
-
 </html>
