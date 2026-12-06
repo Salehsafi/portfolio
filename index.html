@@ -426,7 +426,7 @@ document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))ret
  if(e.key==='Escape')closeM();if(e.key==='ArrowRight')openM(mi+(rtl?-1:1));if(e.key==='ArrowLeft')openM(mi+(rtl?1:-1));});
 
 /* typewriter */
-const ROLES=[["full‑stack developer","data science student","Graduate Teaching Assistant","React & Python builder","community leader from Gaza"],["مطوّر ويب متكامل","طالب علم بيانات","مساعد تدريس دراسات عليا","مطوّر React وPython","قائد مجتمعي من غزة"]];
+const ROLES=[["full‑stack developer","Master's Data Science student","Graduate Teaching Assistant","React & Python builder","community leader from Gaza"],["مطوّر ويب متكامل","طالب ماجستير في علم البيانات","مساعد تدريس دراسات عليا","مطوّر React وPython","قائد مجتمعي من غزة"]];
 const typed=document.getElementById('typed');let ri=0,ci=0,del=false,tm;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tick=()=>{const w=ROLES[L()][ri%ROLES[L()].length];
