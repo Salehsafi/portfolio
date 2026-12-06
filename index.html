@@ -25,10 +25,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Space Grotes
 html[lang=ar] body{font-family:"IBM Plex Sans Arabic","Space Grotesk",system-ui,sans-serif}
 html[lang=en] .ar,html[lang=ar] .en{display:none!important}
 a{color:inherit}img{max-width:100%;display:block}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,3vw,40px)}
 .band{padding-block:clamp(64px,9vw,112px);position:relative}
 .kick{color:var(--g);font-weight:600;font-size:16px;margin:0 0 8px}
-h2{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 14px;font-weight:500;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 14px;font-weight:500;text-wrap:balance}
 .lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0 0 44px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:60px;border:1px solid var(--g);font-weight:500;text-decoration:none;font-size:16px;background:transparent;color:#fff;cursor:pointer;font-family:inherit;transition:background .25s,color .25s,transform .25s}
 .btn:hover{background:var(--g);color:#0f0e10;transform:translateY(-2px)}
@@ -56,7 +56,7 @@ h2{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 14px;font-weight
 .burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid #ffffff30;background:transparent;color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:860px){
  .burger{display:grid;place-items:center}.links{margin:0}
- .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:#0f0e10f7;padding:12px max(5vw,18px) 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
+ .links{position:fixed;inset:76px 0 auto 0;flex-direction:column;background:#0f0e10f7;padding:12px clamp(16px,3vw,40px) 24px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s;z-index:-1}
  .links.open{transform:none}.links a{padding:14px 8px;font-size:18px;border-bottom:1px solid var(--line)}
  .lang{margin-inline-start:auto}}
 </style>
@@ -81,7 +81,7 @@ h2{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 14px;font-weight
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(45% 60% at 85% 20%,#4a1e6b88,transparent 70%),radial-gradient(40% 55% at 10% 90%,#1b4d1288,transparent 70%);pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:center;min-height:min(88vh,820px);padding-block:40px 70px}
 .hi{color:var(--g);font-size:clamp(18px,2vw,24px);font-weight:600;margin:0 0 12px;letter-spacing:.5px}
-.hero h1{font-size:clamp(40px,6vw,74px);line-height:1.04;margin:0 0 18px;font-weight:500;text-wrap:balance}
+.hero h1{font-size:clamp(30px,3.8vw,48px);line-height:1.12;margin:0 0 18px;font-weight:500;text-wrap:balance}
 .type{font-size:clamp(18px,2vw,22px);color:#fff;margin:0 0 18px;min-height:1.6em}
 .type span{color:var(--g)}.type i{display:inline-block;width:2px;height:1.1em;background:var(--g);vertical-align:-3px;margin-inline-start:3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -117,8 +117,7 @@ h2{font-size:clamp(32px,4.4vw,50px);line-height:1.08;margin:0 0 14px;font-weight
       </div>
       <div class="facts">
         <div><b data-n="7">0</b><span class="en">roles &amp; positions</span><span class="ar">وظائف ومناصب</span></div>
-        <div><b data-n="13">0</b><span class="en">projects shipped</span><span class="ar">مشروعاً منجزاً</span></div>
-        <div><b data-n="6" data-s="+">0</b><span class="en">years building</span><span class="ar">سنوات من العمل</span></div>
+        <div><b data-n="12">0</b><span class="en">projects shipped</span><span class="ar">مشروعاً منجزاً</span></div>
       </div>
     </div>
     <div class="por rv" id="por" aria-hidden="true">
@@ -274,7 +273,7 @@ html[dir=rtl] .bar i::after{transform-origin:right}
     <div class="rv">
       <p class="kick"><span class="en">Portfolio</span><span class="ar">الأعمال</span></p>
       <h2><span class="en">Here's a glimpse of what I've created.</span><span class="ar">لمحة عن الأعمال التي صنعتها.</span></h2>
-      <p class="lead"><span class="en">A hackathon award, nonprofit websites, React apps, data dashboards, map stories and Unity games. Click any project for details.</span><span class="ar">جائزة هاكاثون، مواقع لمؤسسات غير ربحية، تطبيقات React، لوحات بيانات، قصص خرائطية وألعاب Unity. اضغط على أي مشروع لعرض التفاصيل.</span></p>
+      <p class="lead"><span class="en">Nonprofit websites, React apps, data dashboards, map stories and Unity games. Click any project for details.</span><span class="ar">مواقع لمؤسسات غير ربحية، تطبيقات React، لوحات بيانات، قصص خرائطية وألعاب Unity. اضغط على أي مشروع لعرض التفاصيل.</span></p>
     </div>
     <div class="wbar">
       <div class="filters" role="group" aria-label="Filter projects">
@@ -294,7 +293,7 @@ html[dir=rtl] .bar i::after{transform-origin:right}
 .contact{text-align:center;overflow:hidden}
 .contact::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 70% at 50% 100%,#4a1e6b66,transparent 70%);pointer-events:none}
 .contact .wrap{position:relative}
-.contact h2{font-size:clamp(36px,6vw,68px)}.contact h2 b{color:var(--g);font-weight:500}
+.contact h2{font-size:clamp(28px,3.4vw,42px)}.contact h2 b{color:var(--g);font-weight:500}
 .contact .lead{margin-inline:auto}
 .contact .cta{justify-content:center}
 .foot{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:24px 0}
@@ -368,7 +367,6 @@ const EXP=[
   s:["Leadership","Entrepreneurship","Community building","ASL"]}
 ];
 const PJ=[
- {c:"data",u:"https://clever-palmier-4554d9.netlify.app/",i:"img/thumbs/la-fire.webp",n:["LA Fire Resource Allocator","موزّع موارد حرائق لوس أنجلوس"],k:["🏆 3rd place · college hackathon","🏆 المركز الثالث · هاكاثون جامعي"],p:["Interactive emergency‑response map that allocates fire and rescue resources across Los Angeles by fire intensity. Built with my team in a hackathon (July 2025).","خريطة تفاعلية للاستجابة للطوارئ توزّع موارد الإطفاء والإنقاذ في لوس أنجلوس حسب شدة الحريق. بنيتها مع فريقي في هاكاثون (يوليو ٢٠٢٥)."],a:["Open app","فتح التطبيق"]},
  {c:"data",u:"https://tech-careers-dashboard.streamlit.app/",i:"img/thumbs/tech-careers.webp",n:["Tech Careers Intelligence Dashboard","لوحة ذكاء سوق وظائف التقنية"],k:["Python · Streamlit","Python · Streamlit"],p:["Explore hiring demand, salaries, in‑demand skills, industries and remote work across the tech job market.","استكشاف الطلب على التوظيف والرواتب والمهارات المطلوبة والقطاعات والعمل عن بُعد في سوق وظائف التقنية."],a:["Open app","فتح التطبيق"]},
  {c:"data",u:"https://storymaps.arcgis.com/stories/5d85db67519b485db86e90392f712851",i:"img/thumbs/storymap.webp",n:["Essentials for International Students in Wooster","دليل الطلاب الدوليين في ووستر"],k:["Map story · ArcGIS","قصة خرائطية · ArcGIS"],p:["An interactive map guide to settling in Wooster for new international students.","دليل خرائطي تفاعلي يساعد الطلاب الدوليين الجدد على الاستقرار في ووستر."],a:["Read story","قراءة القصة"]},
  {c:"web",u:"https://thegazachildrenvillage.org/one-village-2/",i:"img/thumbs/gcv.webp",n:["Gaza Children's Village — One Village","قرية أطفال غزة — قرية واحدة"],k:["Nonprofit website","موقع مؤسسة غير ربحية"],p:["Website for the One Village initiative, which brings education, nourishment and healing to children in Gaza.","موقع مبادرة «قرية واحدة» التي توفّر التعليم والغذاء والتعافي لأطفال غزة."],a:["Visit site","زيارة الموقع"]},
